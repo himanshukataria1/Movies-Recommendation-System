@@ -1,3 +1,6 @@
+*.py text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
 *.pickle binary
 *.pkl binary
 *.joblib binary

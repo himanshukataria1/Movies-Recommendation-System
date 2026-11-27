@@ -11,18 +11,24 @@ with open("movies.pickle",'rb') as m:
     movies = pickle.load(m)
 
 
-similarity = joblib.load('similarity.joblib')
+recommendation_data = joblib.load('similarity.joblib')
+
+top_indices = recommendation_data['indices']
+top_scores = recommendation_data['scores']
 
 movie_names = movies['title'].values
 
 def recommend(movie_name):
     movie_index = movies[movies['title'] == movie_name].index[0]
-    recommendations = similarity[movie_index]
-    movie_list = sorted(enumerate(recommendations), reverse = True, key = lambda x: x[1])[1:6]
+    recommendations = top_indices[movie_index]
     recommended_movies = []
-    for i in movie_list:
-        recommended_movies.append(movies.iloc[i[0]].title)
+    for i in recommendations:
+        if i != movie_index:
+            recommended_movies.append(movies.iloc[i].title)
+        if len(recommended_movies) == 5:
+            break
     return recommended_movies
+
 
 movie_name = st.selectbox('Select the movie', movie_names)
 
